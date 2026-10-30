@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}{{ achievement.title }} | OyoVoice{% endblock %}
+
+{% block content %}
+<section class="detail-shell">
+    <nav class="breadcrumbs detail-breadcrumbs" aria-label="Breadcrumb">
+        <a href="{% url 'home' %}">Home</a><span aria-hidden="true">/</span><a href="{% url 'achievement' %}">Achievements</a><span aria-hidden="true">/</span><span aria-current="page">{{ achievement.title }}</span>
+    </nav>
+    <article class="detail-card">
+        <div class="detail-topline">
+            <a class="back-link" href="{% url 'sector' achievement.category %}"><span aria-hidden="true">←</span> {{ achievement.get_category_display }}</a>
+            <span class="status-badge status-{{ achievement.status }}">{{ achievement.get_status_display }}</span>
+        </div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> Oyo State achievement</p>
+        <h1>{{ achievement.title }}</h1>
+        <p class="detail-summary">{{ achievement.summary }}</p>
+        <div class="detail-meta">
+            <span><span class="meta-label">Sector</span>{{ achievement.get_category_display }}</span>
+            <span><span class="meta-label">Status</span>{{ achievement.get_status_display }}</span>
+            {% if achievement.date %}<span><span class="meta-label">Date</span><time datetime="{{ achievement.date|date:'Y-m-d' }}">{{ achievement.date|date:"F j, Y" }}</time></span>{% endif %}
+        </div>
+
+        {% if achievement.image_url %}
+            <figure class="detail-image">
+                <img src="{{ achievement.image_url }}" alt="{{ achievement.title }}" loading="lazy">
+                {% if achievement.image_source_url %}<figcaption><a href="{{ achievement.image_source_url }}" target="_blank" rel="noopener noreferrer">Image source <span aria-hidden="true">↗</span></a></figcaption>{% endif %}
+            </figure>
+        {% endif %}
+
+        <section class="detail-description" aria-labelledby="description-heading">
+            <p class="eyebrow"><span class="eyebrow-line"></span> The details</p>
+            <h2 id="description-heading">About this achievement</h2>
+            {{ achievement.description|linebreaks }}
+        </section>
+
+        {% if achievement.audio_file %}
+            <section class="audio-panel" aria-label="Audio narration">
+                <div>
+                    <span class="audio-label">Listen to this story</span>
+                    <p>Audio narration</p>
+                </div>
+                <audio controls preload="metadata">
+                    <source src="{{ achievement.audio_file.url }}" type="audio/mpeg">
+                    Your browser does not support audio playback.
+                </audio>
+            </section>
+        {% endif %}
+
+        {% if achievement.source_url %}
+            <a class="source-link" href="{{ achievement.source_url }}" target="_blank" rel="noopener noreferrer">View original source <span aria-hidden="true">↗</span></a>
+        {% endif %}
+    </article>
+    <div class="detail-footer-links">
+        <a class="back-link" href="{% url 'achievement' %}"><span aria-hidden="true">←</span> Back to all achievements</a>
+        <a class="text-link" href="{% url 'home' %}">Return to home <span aria-hidden="true">↗</span></a>
+    </div>
+</section>
+{% endblock %}

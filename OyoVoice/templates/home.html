@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}OyoVoice | Stories of progress{% endblock %}
+
+{% block content %}
+<section class="home-hero">
+    <div class="hero-inner">
+        <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> A clearer view of Oyo State</p>
+            <h1>Progress worth<br><span>knowing about.</span></h1>
+            <p class="hero-intro">Explore the projects, developments, and initiatives shaping Oyo State—across the sectors and communities they serve.</p>
+            <div class="hero-actions">
+                <a class="button button-primary" href="#achievements">Explore achievements <span aria-hidden="true">↓</span></a>
+                <a class="text-link" href="#sectors">Browse by sector <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="hero-note">Stories of progress. Voices of Oyo.</p>
+        </div>
+        <figure class="hero-portrait">
+            <img
+                src="https://oyostate.gov.ng/wp-content/uploads/2020/08/seyimakinde.jpg"
+                alt="Portrait of Governor Seyi Makinde, from the Oyo State Government website"
+                loading="eager"
+            >
+            <figcaption><span class="portrait-indicator"></span> Governor Seyi Makinde <span class="caption-divider">·</span> Oyo State</figcaption>
+        </figure>
+        <span class="hero-decoration" aria-hidden="true">OYO</span>
+    </div>
+</section>
+<section class="carousel" aria-labelledby="featured-heading">
+    {% if featured_achievements %}
+    <div class="section-shell">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    From plans to progress
+                </p>
+                <h2 id="featured-heading">Featured achievements</h2>
+            </div>
+        </div>
+
+        <div class="featured-carousel">
+            <button class="carousel-control carousel-control-prev" type="button" aria-label="Show previous achievements" aria-controls="featured-achievements">
+                <span aria-hidden="true">‹</span>
+            </button>
+            <div class="image-carousel" id="featured-achievements" role="region" aria-label="Featured achievements" tabindex="0">
+                {% for item in featured_achievements %}
+                <article class="carousel-slide">
+                    <img
+                        src="{{ item.image_url }}"
+                        alt="{{ item.title }}"
+                        loading="lazy"
+                    >
+                    <div class="carousel-content">
+                        <span class="carousel-category">{{ item.get_category_display }}</span>
+                        <h3>{{ item.title }}</h3>
+                        <div class="carousel-details">
+                            <p>{{ item.summary }}</p>
+                            <a href="{% url 'achievement_details' item.pk %}">
+                                Explore achievement
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            <button class="carousel-control carousel-control-next" type="button" aria-label="Show more achievements" aria-controls="featured-achievements">
+                <span aria-hidden="true">›</span>
+            </button>
+        </div>
+    </div>
+    {% endif %}
+</section>
+<section class="section-shell sector-section" id="sectors" aria-labelledby="sectors-heading">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Find what matters to you</p>
+            <h2 id="sectors-heading">Explore the sectors</h2>
+        </div>
+        <p>See initiatives and updates grouped by the areas shaping everyday life across Oyo.</p>
+    </div>
+    <div class="sector-grid">
+        <a class="sector-card reveal" href="{% url 'sector' 'infrastructure_economy' %}">
+            <span class="sector-number">01</span>
+            <span class="sector-card-title">Infrastructure <span>& Economy</span></span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="sector-card reveal" href="{% url 'sector' 'education' %}">
+            <span class="sector-number">02</span>
+            <span class="sector-card-title">Education</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="sector-card reveal" href="{% url 'sector' 'healthcare' %}">
+            <span class="sector-number">03</span>
+            <span class="sector-card-title">Healthcare</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="sector-card reveal" href="{% url 'sector' 'security_social' %}">
+            <span class="sector-number">04</span>
+            <span class="sector-card-title">Security <span>& Social Development</span></span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+    </div>
+</section>
+
+<section class="achievement-section" id="achievements" aria-labelledby="achievements-heading">
+    <div class="section-shell">
+        <div class="section-heading achievement-heading">
+            <div>
+                <p class="eyebrow"><span class="eyebrow-line"></span> From plans to progress</p>
+                <h2 id="achievements-heading">The latest achievements</h2>
+            </div>
+            <a class="text-link" href="{% url 'achievement' %}">View all achievements <span aria-hidden="true">↗</span></a>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

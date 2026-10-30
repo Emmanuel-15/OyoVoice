@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category_label }} | OyoVoice{% endblock %}
+
+{% block content %}
+<section class="listing-hero sector-hero">
+    <div class="section-shell">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Explore by sector</p>
+        <h1>{{ category_label }}</h1>
+        <p>Projects, initiatives, and updates contributing to {{ category_label|lower }} across Oyo State.</p>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}">Home</a><span aria-hidden="true">/</span><a href="{% url 'home' %}#sectors">Sectors</a><span aria-hidden="true">/</span><span aria-current="page">{{ category_label }}</span>
+        </nav>
+    </div>
+</section>
+<section class="section-shell listing-content" aria-labelledby="sector-achievements-heading">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Updates and initiatives</p>
+            <h2 id="sector-achievements-heading">{{ category_label }} achievements</h2>
+        </div>
+        <a class="text-link" href="{% url 'achievement' %}">All achievements <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="achievement-grid">
+        {% for achievement in achievements %}
+            <article class="achievement-card reveal">
+                <div class="card-meta">
+                    <span class="category-label">{{ achievement.get_category_display }}</span>
+                    <span class="status-badge status-{{ achievement.status }}">{{ achievement.get_status_display }}</span>
+                </div>
+                <h3><a href="{% url 'achievement_details' achievement.pk %}">{{ achievement.title }}</a></h3>
+                <p class="achievement-summary">{{ achievement.summary }}</p>
+                <div class="achievement-card-footer">
+                    {% if achievement.date %}<time datetime="{{ achievement.date|date:'Y-m-d' }}">{{ achievement.date|date:"M j, Y" }}</time>{% else %}<span>Update</span>{% endif %}
+                    <a class="card-read-more" href="{% url 'achievement_details' achievement.pk %}" aria-label="Read more about {{ achievement.title }}">Read story <span aria-hidden="true">↗</span></a>
+                </div>
+            </article>
+        {% empty %}
+            <p class="empty-state">No achievements have been added to this sector yet.</p>
+        {% endfor %}
+    </div>
+    <a class="back-link" href="{% url 'home' %}#sectors"><span aria-hidden="true">←</span> Back to all sectors</a>
+</section>
+{% endblock %}
